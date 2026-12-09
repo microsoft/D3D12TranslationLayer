@@ -717,7 +717,7 @@ namespace D3D12TranslationLayer
 
                 UINT minPitch = 0;
                 CD3D11FormatHelper::CalculateMinimumRowMajorRowPitch(footprint.Footprint.Format, footprint.Footprint.Width, minPitch);
-                footprint.Footprint.RowPitch = minPitch;
+                footprint.Footprint.RowPitch = Align<UINT>(minPitch, sizeof(DWORD));
                 footprint.Offset = m_totalSize;
 
                 UINT slicePitch = 0;
